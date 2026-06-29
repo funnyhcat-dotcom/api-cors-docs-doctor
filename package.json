@@ -1,0 +1,16 @@
+{
+  "name": "api-cors-docs-doctor",
+  "version": "0.1.0",
+  "description": "Audit API CORS documentation and code for allowed origins, methods, headers, credentials, preflight behavior, browser errors, and local development guidance.",
+  "type": "module",
+  "bin": { "api-cors-docs-doctor": "./bin/api-cors-docs-doctor.js" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test && node bin/api-cors-docs-doctor.js examples/good --profile strict --fail-on-warning && sh -c 'node bin/api-cors-docs-doctor.js examples/bad --fail-on-error >/tmp/api-cors-docs-bad.txt; test $? -eq 1'"
+  },
+  "keywords": ["api", "cors", "preflight", "browser", "documentation", "headers", "cli"],
+  "author": "funnyhcat-dotcom",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "files": ["bin", "src", "examples", "docs", "README.md", "LICENSE"]
+}
